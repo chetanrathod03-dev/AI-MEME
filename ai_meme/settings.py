@@ -16,6 +16,13 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv(BASE_DIR / ".env")
+
+HF_TOKEN = os.getenv("HF_TOKEN")
+
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.0/howto/deployment/checklist/
 
@@ -53,11 +60,12 @@ MIDDLEWARE = [
 ]
 
 ROOT_URLCONF = 'ai_meme.urls'
+import os
 
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [os.path.join(BASE_DIR, 'meme/Templates/')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [

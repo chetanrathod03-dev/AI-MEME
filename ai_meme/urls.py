@@ -20,5 +20,5 @@ from django.urls import path, include
 urlpatterns = [
     path('admin/', admin.site.urls),
     # API endpoint
-    path('api/meme/v1/', include('meme.urls')),
+    path('api/meme/v2/', include('meme.urls')),
 ]
